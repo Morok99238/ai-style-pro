@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI STYLE PRO — Искусство твоего стиля</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:#080810;
+color:white;
+font-family:Arial,sans-serif;
+}
+
+header{
+padding:22px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #292039;
+}
+
+.logo{
+font-size:25px;
+font-weight:bold;
+color:#a66bff;
+}
+
+select{
+background:#191326;
+color:white;
+padding:10px;
+border:1px solid #7545ba;
+border-radius:9px;
+}
+
+.hero{
+text-align:center;
+padding:75px 20px 55px;
+background:radial-gradient(ellipse at top,#301052,#080810 70%);
+}
+
+.hero h1{
+font-size:43px;
+margin-bottom:20px;
+}
+
+.hero h1 span{color:#b276ff}
+
+.hero p{
+color:#bbb;
+font-size:17px;
+line-height:1.7;
+max-width:550px;
+margin:auto;
+}
+
+button{
+cursor:pointer;
+border:0;
+border-radius:12px;
+padding:15px 25px;
+font-weight:bold;
+}
+
+.mainbtn{
+background:linear-gradient(90deg,#7739dc,#bd66ff);
+color:white;
+margin-top:28px;
+font-size:16px;
+}
+
+.section{
+padding:45px 6%;
+}
+
+.section h2{
+text-align:center;
+font-size:28px;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.card{
+background:#151222;
+border:1px solid #392452;
+border-radius:16px;
+padding:24px 12px;
+text-align:center;
+}
+
+.icon{font-size:35px;margin-bottom:12px}
+
+.card h3{color:#c69aff;margin-bottom:9px}
+
+.card p{font-size:13px;color:#aaa}
+
+.upload{
+background:#151222;
+border:1px dashed #a66bff;
+border-radius:16px;
+padding:25px;
+text-align:center;
+}
+
+.upload input{
+display:block;
+margin:20px auto;
+max-width:100%;
+}
+
+#preview{
+max-width:100%;
+max-height:300px;
+border-radius:12px;
+margin-top:15px;
+display:none;
+}
+
+.prices{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.price{
+background:#171226;
+border:1px solid #633b91;
+border-radius:15px;
+padding:20px;
+text-align:center;
+}
+
+.price h3{color:#bd87ff}
+
+.price strong{
+display:block;
+font-size:23px;
+margin:15px 0;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#888;
+border-top:1px solid #292039;
+}
+
+@media(max-width:450px){
+.hero h1{font-size:34px}
+.grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">AI STYLE PRO</div>
+
+<select id="lang" onchange="changeLang()">
+<option value="ru">🇷🇺 RU</option>
+<option value="kz">🇰🇿 KZ</option>
+<option value="en">🇬🇧 EN</option>
+</select>
+</header>
+
+<section class="hero">
+<h1 id="title">ТВОЙ СТИЛЬ.<br><span>ТВОИ ПРАВИЛА.</span></h1>
+
+<p id="desc">
+Создавай уникальные фотографии с помощью
+искусственного интеллекта. Меняй внешность,
+экспериментируй и удивляй!
+</p>
+
+<button class="mainbtn" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})" id="start">
+НАЧАТЬ БЕСПЛАТНО →
+</button>
+</section>
+
+<section class="section">
+<h2 id="toolsTitle">✨ ИНСТРУМЕНТЫ AI</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">📸</div>
+<h3>AI PHOTO</h3>
+<p id="p1">Создание фотографий</p>
+</div>
+
+<div class="card">
+<div class="icon">🖋️</div>
+<h3>AI TATTOO</h3>
+<p id="p2">Дизайн татуировок</p>
+</div>
+
+<div class="card">
+<div class="icon">🧔</div>
+<h3>AI BEARD</h3>
+<p id="p3">Борода и усы</p>
+</div>
+
+<div class="card">
+<div class="icon">💇</div>
+<h3>AI HAIR</h3>
+<p id="p4">Новые причёски</p>
+</div>
+
+<div class="card">
+<div class="icon">👔</div>
+<h3>AI FASHION</h3>
+<p id="p5">Новая одежда</p>
+</div>
+
+<div class="card">
+<div class="icon">🌆</div>
+<h3>AI BACKGROUND</h3>
+<p id="p6">Замена фона</p>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="editor">
+<h2 id="editorTitle">📷 Попробуй редактор</h2>
+
+<div class="upload">
+<p id="uploadText">Загрузи свою фотографию</p>
+
+<input type="file" accept="image/*" onchange="showPhoto(event)">
+
+<img id="preview">
+
+<p style="color:#aaa;margin-top:15px" id="coming">
+Скоро здесь появится ИИ-обработка фотографий.
+</p>
+</div>
+</section>
+
+<section class="section">
+<h2 id="priceTitle">💎 ТАРИФЫ</h2>
+
+<div class="prices">
+
+<div class="price">
+<h3>FREE</h3>
+<strong>0 ₸</strong>
+<p>3 генерации</p>
+</div>
+
+<div class="price">
+<h3>START</h3>
+<strong>990 ₸</strong>
+<p>Базовый тариф</p>
+</div>
+
+<div class="price">
+<h3>PRO</h3>
+<strong>2 990 ₸</strong>
+<p>Расширенные возможности</p>
+</div>
+
+<div class="price">
+<h3>VIP</h3>
+<strong>4 990 ₸</strong>
+<p>Максимальные возможности</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="logo">AI STYLE PRO</div>
+<p style="margin-top:12px">© 2026 AI STYLE PRO. All rights reserved.</p>
+<p style="margin-top:8px">Your style. Your rules.</p>
+</footer>
+
+<script>
+function showPhoto(event){
+const file=event.target.files[0];
+if(!file)return;
+
+const reader=new FileReader();
+reader.onload=function(e){
+const img=document.getElementById('preview');
+img.src=e.target.result;
+img.style.display='block';
+};
+reader.readAsDataURL(file);
+}
+
+const
